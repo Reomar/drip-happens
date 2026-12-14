@@ -83,6 +83,10 @@ def main():
     _, after = remainder.split(END, 1)
     updated = before + START + "\n" + "\n".join(tags) + "\n" + END + after
     updated = re.sub(r"menu\.pdf\?v=[0-9a-f]+", f"menu.pdf?v={version}", updated)
+    updated = re.sub(
+        r"(https://menu\.dhspecialitycoffee\.com/og\.jpg)(?:\?v=[0-9a-f]+)?",
+        lambda match: f"{match.group(1)}?v={version}", updated,
+    )
     INDEX.write_text(updated, encoding="utf-8")
     print(f"Generated {count} menu pages in pages/{version}/")
 
